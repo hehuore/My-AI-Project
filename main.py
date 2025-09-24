@@ -8,11 +8,13 @@
 from SpeechRecognizeModule import *
 from AIRequestsModule import *
 
-# sr=SRModule()
-# sr.microphone_list()
+sr=SRModule()
+#sr.microphone_list()
+sr.Whisper_srtest()
 
 #此处输入用于调用大模型的url以及api-key
 # url='https://openai.qiniu.com/v1'
 # key='sk-0e1e23c148d7605fe362185a3b65e3fd9bf6e0c7f4212ce8d49b4fa25c7909b0'
 # ai=AIRequest(url,key)
 # ai.deliverrequest('强尼银手')
+
