@@ -7,7 +7,9 @@ class TextSpeech:
         self.volume = volume
 
     def say(self, context, pause=1):
-        """写这么多只是为了解决pyttsx3在Windows系统里面吞句子的bug"""
+        """
+        写这么多只是为了解决pyttsx3在Windows系统里面吞句子的bug,如果使用Linux bash调试可以直接在init中初始化engine且无需释放引擎
+        """
         print(f"正在播放: {context}")
         engine = pyttsx3.init()
         engine.setProperty('rate', self.rate)

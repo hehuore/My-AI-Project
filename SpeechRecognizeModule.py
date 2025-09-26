@@ -1,5 +1,5 @@
 # 语音识别模块
-# SpeechRecognition模组音频文件格式要求
+# 如果要用SpeechRecognition模组读取本地音频文件，则格式要求如下：
 # WAV: 必须是 PCM/LPCM 格式
 # AIFF
 # AIFF-C
@@ -18,7 +18,9 @@ class SRModule:
             print("Microphone with name \"{1}\" found for `Microphone(device_index={0})`".format(index, name))
 
     def google_srtest(self):
-        # 你的谷歌浏览器.exe地址
+        """
+        阁下的谷歌浏览器.exe地址
+        """
         chrome_path = r'C:\Program Files\Google\Chrome\Application\chrome.exe %s'
         r = sr.Recognizer()
 
@@ -31,7 +33,6 @@ class SRModule:
             text = r.recognize_google(audio)
             print('Google thinks you said:\n' + text)
             lang = 'en'
-
             # speak.tts(text, lang)
 
             f_text = 'https://www.google.co.in/search?q=' + text
@@ -39,7 +40,11 @@ class SRModule:
 
         except Exception as e:
             print(e)
+            return e
 
+    """
+    由于使用google API的网络要求较高，所以main函数中只调用了Whisper用于语音识别，具体使用的方法可根据阁下的需求选择
+    """
     def Whisper_srtest(self):
         r = sr.Recognizer()
         print('Speaking,please!')
@@ -48,7 +53,9 @@ class SRModule:
 
         # recognize speech using whisper
         try:
-            print("Whisper thinks you said: " + r.recognize_whisper(audio, language="english"))
+            context = r.recognize_whisper(audio, language="chinese")
+            print("Whisper thinks you said: " + context)
+            return context
         except sr.UnknownValueError:
             print("Whisper could not understand audio")
         except sr.RequestError as e:

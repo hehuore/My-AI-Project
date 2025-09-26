@@ -38,4 +38,4 @@ class AIRequest:
         self.messages.append({"role": "assistant", "content": feedback})
         print("回复:")
         print(feedback)
-
+        return feedback
