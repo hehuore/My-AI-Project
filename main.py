@@ -23,27 +23,27 @@ def main():
     sr = SRModule()
 
     """
-        注意！ 
-        在系统环境变量中添加阁下用于调用大模型的url以及api-key，并命名为OPENAI_API_URL和OPENAI_API_KEY。
-        无它，如果懒得设置，也可直接在代码中指定url和key
-        。请在运行程序之前完成此工作。 
-    “”“
+    注意！请在运行程序之前完成此工作。 第一步，在系统环境变量中添加阁下用于调用大模型的url以及api-key，并命名为OPENAI_API_URL和OPENAI_API_KEY，并重启电脑以便生效。 
+    无它，如果难以设置，也可直接在代码中指定url和key。 第二步，根据调用的API所支持的模型列表，在model_name中设置模型名称。
+    “”“ 
     ”“” 
-        Attention! 
-        Add the URL and API-key you use to call the LLM to the system 
-        environment variables, and name them OPENAI_API_URL and OPENAI_API_KEY. Alternatively, if you don't want to set 
-        them up, you can directly specify the URL and key in the code. Please complete this task before running the 
-        program.
+    Attention! Please complete this task before running the program. 
+    Step 1: Add the URL and API key you use to call the LLM to the system 
+    environment variables, naming them OPENAI_API_URL and OPENAI_API_KEY. Restart your computer for the changes to 
+    take effect. If it is difficult to set, you can also directly specify the url and key in the code. 
+    Step 2: Set the model name in model_name according to the model list supported by the called API.
     """
 
     url = os.getenv("OPENAI_API_URL")
     key = os.getenv("OPENAI_API_KEY")
+    model_name = ""
+
     if not key:
         ts.say("未检测到 API Key，请在环境变量中设置 OPENAI API KEY。")
         return
 
     # 初始化 AI / RAG / 分类器
-    ai = AIRequest(url, key)
+    ai = AIRequest(url, key, model_name)
     rag_agent = RAGAgent(persist_directory="chroma_db", openai_api_key=key)
     classifier = DialogueClassifier(url, key)
 

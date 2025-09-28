@@ -3,16 +3,18 @@
 
 from openai import OpenAI
 
+
 class AIRequest:
 
-    def __init__(self,base_url,api_key):
+    def __init__(self, base_url, api_key, model_name):
         self.openai_base_url = base_url
         self.openai_api_key = api_key
         self.client = OpenAI(
             base_url=self.openai_base_url,
             api_key=self.openai_api_key
         )
-        self.messages=[]
+        self.messages = []
+        self.model_name = model_name
 
     # 获取可用模型列表
     def modelslist(self):
@@ -21,13 +23,13 @@ class AIRequest:
             print(f"模型ID: {model.id}")
 
     # 发送请求
-    def deliverrequest(self,content):
+    def deliverrequest(self, content):
         self.messages.append({'role': 'user', 'content': content})
         response = self.client.chat.completions.create(
-            model="deepseek-v3",
+            model=self.model_name,
             messages=self.messages,
             stream=True,  # 流式输出开关
-            max_tokens=4096
+            max_tokens=1024
         )
 
         # 逐步接收并处理响应
