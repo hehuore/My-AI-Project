@@ -8,7 +8,7 @@ from Module_scripts.ragagent import RAGAgent
 from Module_scripts.classifier import DialogueClassifier
 from Module_scripts.logger import Logger
 
-EXIT_WORDS = ["再见", "拜拜", "下次见", "bye", "再見", "下次見"]
+EXIT_WORDS = ["再见", "拜拜", "下次见", "bye", "再見", "下次見", "退出"]
 
 
 def main():
