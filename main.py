@@ -8,7 +8,7 @@ from Module_scripts.ragagent import RAGAgent
 from Module_scripts.classifier import DialogueClassifier
 from Module_scripts.logger import Logger
 
-EXIT_WORDS = ["再见", "拜拜", "下次见", "bye", "再見"]
+EXIT_WORDS = ["再见", "拜拜", "下次见", "bye", "再見", "下次見"]
 
 
 def main():
@@ -35,13 +35,12 @@ def main():
         them up, you can directly specify the URL and key in the code. Please complete this task before running the 
         program.
     """
-    url = 'https://openai.qiniu.com/v1'
-    key = 'sk-0e1e23c148d7605fe362185a3b65e3fd9bf6e0c7f4212ce8d49b4fa25c7909b0'
-    # url = os.getenv("OPENAI_API_URL")
-    # key = os.getenv("OPENAI_API_KEY")
-    # if not key:
-    #     ts.say("未检测到 API Key，请在环境变量中设置 OPENAI API KEY。")
-    #     return
+
+    url = os.getenv("OPENAI_API_URL")
+    key = os.getenv("OPENAI_API_KEY")
+    if not key:
+        ts.say("未检测到 API Key，请在环境变量中设置 OPENAI API KEY。")
+        return
 
     # 初始化 AI / RAG / 分类器
     ai = AIRequest(url, key)
