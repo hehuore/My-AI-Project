@@ -20,6 +20,8 @@
 
 其中url和API-key可直接在系统环境变量中设置，分别命名为OPENAI_API_URL和OPENAI_API_KEY。也可直接在main.py下的url和key中直接指定。
 
+此外，根据调用API所支持的模型列表，在model_name中写入所选用的模型。
+
 完成以上事项后，即可点击Run 'main'运行程序。
 
 
@@ -45,5 +47,7 @@ The main program of this project is main.py, and the main functional scripts are
 Install all dependencies listed in requirements.txt, specify the model invocation URL and your API-key.
 
 The URL and API key can be set directly in the system environment variables, named OPENAI_API_URL and OPENAI_API_KEY respectively. Alternatively, they can be specified directly in the `url` and `key` variables under `main.py`.
+
+In addition, according to the list of models supported by the calling API, write the selected model in model_name.
 
 After completing the above steps, you can click Run 'main' to run the program.
