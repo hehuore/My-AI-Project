@@ -1,3 +1,4 @@
+# SpeechRecognitionModule.py
 # 语音识别模块
 # 如果要用SpeechRecognition模组读取本地音频文件，则格式要求如下：
 # WAV: 必须是 PCM/LPCM 格式
@@ -45,11 +46,11 @@ class SRModule:
     """
     由于使用google API的网络要求较高，所以main函数中只调用了Whisper用于语音识别，具体使用的方法可根据阁下的需求选择
     """
-    def Whisper_srtest(self):
+    def Whisper_srtest(self,timeout,phrase_time_limit):
         r = sr.Recognizer()
         print('Speaking,please!')
         with sr.Microphone() as source:
-            audio = r.listen(source, timeout=3, phrase_time_limit=5)
+            audio = r.listen(source, timeout=timeout, phrase_time_limit=phrase_time_limit)
 
         # recognize speech using whisper
         try:

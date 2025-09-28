@@ -1,4 +1,5 @@
-# image_output.py
+# imageoutput.py
+# 图像输出模块
 import os
 from typing import Optional
 from PIL import Image
@@ -57,14 +58,17 @@ def generate_image_local_diffusers(prompt: str, out_path="output_local.png",
         from diffusers import StableDiffusionPipeline
         import torch
     except Exception as e:
-        raise RuntimeError("请先安装 diffusers/torch: pip install diffusers transformers accelerate safetensors torch pillow") from e
+        raise RuntimeError(
+            "请先安装 diffusers/torch: pip install diffusers transformers accelerate safetensors torch pillow") from e
 
-    pipe = StableDiffusionPipeline.from_pretrained(model_name, torch_dtype=torch.float16 if device.startswith("cuda") else torch.float32)
+    pipe = StableDiffusionPipeline.from_pretrained(model_name, torch_dtype=torch.float16 if device.startswith(
+        "cuda") else torch.float32)
     if device.startswith("cuda"):
         pipe = pipe.to(device)
     # 若模型较大可启用安全/优化选项：pipe.enable_xformers_memory_efficient_attention()
 
-    image = pipe(prompt, height=height, width=width, guidance_scale=guidance_scale, num_inference_steps=num_inference_steps).images[0]
+    image = pipe(prompt, height=height, width=width, guidance_scale=guidance_scale,
+                 num_inference_steps=num_inference_steps).images[0]
     image.save(out_path)
     return out_path
 
@@ -72,6 +76,7 @@ def generate_image_local_diffusers(prompt: str, out_path="output_local.png",
 # -------- 小工具：显示图片或返回 PIL 对象 --------
 def load_image(path: str) -> Image.Image:
     return Image.open(path)
+
 
 def show_image(path: str):
     img = load_image(path)

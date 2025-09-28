@@ -1,4 +1,5 @@
-#AI模块调用脚本
+# AIRequestsModule.py
+# AI调用模块
 
 from openai import OpenAI
 
